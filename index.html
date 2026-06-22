@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sonsuz Gökyüzümüz</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <canvas id="gokyuzuCanvas"></canvas>
+
+    <div id="baslangicEkrani" class="ekran-merkez">
+        <h1 class="baslangic-yazisi">Bazı hikayeler gökyüzünde yazılır...</h1>
+        <p class="baslangic-alt-yazi">Hikayemize başlamak için dokun</p>
+    </div>
+
+    <div id="aniKarti" class="gizli flip-kutu">
+        <div class="flip-kutu-ic">
+            
+            <div class="flip-kutu-on">
+                <div class="zarf-sol"></div>
+                <div class="zarf-sag"></div>
+                <div class="zarf-alt"></div>
+                <div class="zarf-ust"></div>
+                <div class="kalp-muhru">♥️</div>
+                <div class="zarf-metni">Sana Özel...<br><span>(Açmak için dokun)</span></div>
+            </div>
+
+            <div class="flip-kutu-arka polaroid">
+                <img id="aniFotografi" src="" alt="Anımız">
+                <p id="aniMetni"></p>
+                <button id="devamButonu">Devam Et</button>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="finalEkrani" class="gizli ekran-merkez">
+        <h1 class="final-baslik">İyi ki Doğdun Sevgilim!</h1>
+        <p class="final-mesaj">Gökyüzündeki tüm yıldızlar bile yan yana gelip, sana olan sevgimi anlatmaya yetmez...</p>
+        <button id="sesKaydiButonu" class="gizli">Beni Dinle 🎧</button>
+    </div>
+
+    <audio id="finalMuzik" src="medya/muzik.mp3" preload="auto" loop></audio>
+    <audio id="sesKaydi" src="medya/ses_kaydi.mp3" preload="auto"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

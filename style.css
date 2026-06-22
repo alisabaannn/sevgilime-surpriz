@@ -1,0 +1,282 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+    user-select: none;
+}
+
+body {
+    /* Çok derin, asil bir gece karanlığı (Kömür/Mürdüm arası) */
+    background-color: #060408; 
+    color: #ffffff;
+    overflow: hidden; 
+    width: 100vw;
+    height: 100vh;
+}
+
+#gokyuzuCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1; 
+}
+
+.ekran-merkez {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 10;
+    width: 90%;
+    max-width: 600px;
+}
+
+.baslangic-yazisi {
+    font-size: 2.2rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    /* Gül kurusu (Rose Gold) romantik bir parlama */
+    text-shadow: 0 0 25px rgba(225, 136, 150, 0.6); 
+    animation: nefesAl 4s infinite alternate;
+}
+
+.baslangic-alt-yazi {
+    font-size: 1rem;
+    font-weight: 300;
+    color: #e8b4bc; /* Uçuk şeftali/pembe */
+    opacity: 0.7;
+    letter-spacing: 1px;
+}
+
+.flip-kutu {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 320px;
+    height: 420px;
+    perspective: 1200px; /* Derinlik artırıldı, dönüş daha havalı */
+    z-index: 20;
+    transition: opacity 0.5s ease;
+}
+
+.flip-kutu:not(.gizli) {
+    pointer-events: auto;
+}
+
+.flip-kutu-ic {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.9s cubic-bezier(0.25, 0.8, 0.25, 1); /* Akıcı sinematik dönüş */
+    transform-style: preserve-3d;
+}
+
+.flip-kutu:hover .flip-kutu-ic {
+    transform: rotateY(180deg);
+}
+
+.flip-kutu-on, .flip-kutu-arka {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 8px; /* Daha premium karton görünümü için köşeler hafif sertleştirildi */
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 30px rgba(225, 136, 150, 0.15); /* Gölgeler çok daha karanlık */
+}
+
+/* Sıcak Fildişi (Warm Ivory) Zarf Rengi */
+.flip-kutu-on {
+    background-color: #f4efe9; 
+    overflow: hidden;
+}
+
+.zarf-sol {
+    position: absolute; left: 0; top: 0;
+    border-top: 210px solid transparent;
+    border-bottom: 210px solid transparent;
+    border-left: 160px solid #eaddcf;
+    z-index: 1;
+}
+
+.zarf-sag {
+    position: absolute; right: 0; top: 0;
+    border-top: 210px solid transparent;
+    border-bottom: 210px solid transparent;
+    border-right: 160px solid #e2d2c3;
+    z-index: 1;
+}
+
+.zarf-alt {
+    position: absolute; bottom: 0; left: 0;
+    border-left: 160px solid transparent;
+    border-right: 160px solid transparent;
+    border-bottom: 210px solid #f9f6f0; 
+    z-index: 2;
+    filter: drop-shadow(0 -3px 6px rgba(0,0,0,0.06));
+}
+
+.zarf-ust {
+    position: absolute; top: 0; left: 0;
+    border-left: 160px solid transparent;
+    border-right: 160px solid transparent;
+    border-top: 210px solid #fffdfa; 
+    z-index: 3;
+    filter: drop-shadow(0 5px 10px rgba(0,0,0,0.25));
+}
+
+.kalp-muhru {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin-top: -30px; 
+    margin-left: -30px;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 55px; /* Kalp biraz büyütüldü */
+    color: #8b0021; /* Koyu Şarap / Bordo Rengi */
+    z-index: 10;
+    animation: kalpAtisiButon 2.5s infinite;
+    filter: drop-shadow(0 5px 8px rgba(0,0,0,0.6));
+}
+
+.zarf-metni {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    width: 100%;
+    z-index: 5;
+    color: #4a3b32; /* Mürekkep rengi kahverengimsi oldu */
+    font-family: 'Caveat', cursive;
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.zarf-metni span {
+    font-size: 0.9rem;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 400;
+    color: #8c7f76;
+    display: block;
+    margin-top: 2px;
+}
+
+.flip-kutu-arka {
+    background-color: #faf9f6; 
+    transform: rotateY(180deg) translateZ(2px);
+    z-index: 5;
+    padding: 15px 15px 75px 15px; 
+    display: flex;
+    flex-direction: column;
+}
+
+.flip-kutu-arka img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+    /* Fotoğrafın içine eski tip bir gölge (vignette) eklendi */
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.3);
+}
+
+.flip-kutu-arka #aniMetni {
+    font-family: 'Caveat', cursive; 
+    font-size: 1.6rem;
+    color: #2c241b; /* Çok koyu sıcak kahve */
+    margin-top: 15px;
+    text-align: center;
+    line-height: 1.2;
+    font-weight: 600;
+}
+
+#devamButonu {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%) translateZ(15px); 
+    z-index: 100;
+    pointer-events: auto; 
+    /* Rose gold geçişli premium buton */
+    background: linear-gradient(135deg, #d48a97, #e8b4bc); 
+    color: #ffffff;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(212, 138, 151, 0.4);
+    transition: all 0.3s ease;
+}
+
+#devamButonu:hover {
+    transform: translateX(-50%) translateZ(15px) scale(1.05); 
+    box-shadow: 0 8px 25px rgba(212, 138, 151, 0.7);
+}
+
+#finalEkrani {
+    top: 80%; 
+    width: 100%;
+}
+
+.final-baslik {
+    font-size: 3.5rem;
+    font-weight: 600;
+    color: #ffffff;
+    text-shadow: 0 0 30px rgba(225, 136, 150, 0.8), 0 0 50px rgba(212, 138, 151, 0.5); 
+    margin-bottom: 15px;
+}
+
+.final-mesaj {
+    font-size: 1.2rem;
+    font-weight: 300;
+    line-height: 1.6;
+    margin-bottom: 30px; 
+    color: #e8b4bc;
+    max-width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#sesKaydiButonu {
+    font-size: 1.2rem;
+    padding: 15px 40px;
+    background: linear-gradient(135deg, #d48a97, #e8b4bc); 
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    box-shadow: 0 0 30px rgba(212, 138, 151, 0.6);
+    animation: kalpAtisiButon 2s infinite;
+    transition: all 0.3s;
+}
+
+.gizli {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+@keyframes nefesAl {
+    0% { opacity: 0.6; text-shadow: 0 0 15px rgba(225, 136, 150, 0.4); }
+    100% { opacity: 1; text-shadow: 0 0 35px rgba(225, 136, 150, 0.9); }
+}
+
+@keyframes kalpAtisiButon {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+    100% { transform: scale(1); }
+}
